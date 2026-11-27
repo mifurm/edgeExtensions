@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dark mode browser test</title>
+    <link rel="stylesheet" href="../dark-mode.css">
+    <style>
+      body { background: white; color: #222; font: 18px system-ui; padding: 2rem; }
+      body.night { background: #171717; color: white; }
+      body.transparent { background: transparent; }
+      .sample { width: 120px; height: 80px; }
+    </style>
+    <script>
+      const settingsListeners = [];
+      globalThis.chrome = {
+        storage: {
+          local: { get: async () => ({ enabled: true }) },
+          onChanged: { addListener: (listener) => settingsListeners.push(listener) },
+        },
+      };
+      function setEnabled(enabled) {
+        for (const listener of settingsListeners) {
+          listener({ enabled: { newValue: enabled } }, "local");
+        }
+      }
+    </script>
+    <script src="../content.js" defer></script>
+  </head>
+  <body>
+    <h1>Dark mode browser test</h1>
+    <p>A light page should be darkened, without changing media colors.</p>
+    <img class="sample" alt="Color sample" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath fill='%23e04030' d='M0 0h60v80H0z'/%3E%3Cpath fill='%233080e0' d='M60 0h60v80H60z'/%3E%3C/svg%3E">
+    <picture>
+      <img class="sample" alt="Picture color sample" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cpath fill='%233080e0' d='M0 0h120v80H0z'/%3E%3C/svg%3E">
+    </picture>
+    <p><button onclick="document.body.classList.toggle('night')">Toggle native dark theme</button></p>
+    <p><button onclick="setEnabled(false)">Disable extension</button></p>
+    <p><button onclick="setEnabled(true)">Enable extension</button></p>
+  </body>
+</html>

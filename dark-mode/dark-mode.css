@@ -1,0 +1,12 @@
+html[data-everyday-dark-active] {
+  filter: invert(1) hue-rotate(180deg) !important;
+  color-scheme: light !important;
+}
+
+html[data-everyday-dark-active][data-everyday-dark-backdrop] {
+  background-color: white !important;
+}
+
+html[data-everyday-dark-active] :is(img, video, canvas, iframe, object, embed) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}

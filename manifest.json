@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Weekday Social Blocker",
+  "version": "1.0.0",
+  "description": "Blocks social platforms Monday-Friday, 9 am-6 pm, using your computer's local time.",
+  "permissions": ["alarms", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.fb.com/*",
+    "*://*.fb.watch/*",
+    "*://*.instagram.com/*",
+    "*://*.threads.net/*",
+    "*://*.threads.com/*",
+    "*://*.twitter.com/*",
+    "*://*.x.com/*",
+    "*://*.tiktok.com/*",
+    "*://*.reddit.com/*",
+    "*://*.redd.it/*",
+    "*://*.snapchat.com/*",
+    "*://*.linkedin.com/*",
+    "*://*.pinterest.com/*",
+    "*://*.pinterest.co.uk/*",
+    "*://*.pinterest.ca/*",
+    "*://*.pinterest.de/*",
+    "*://*.pinterest.fr/*",
+    "*://*.pinterest.es/*",
+    "*://*.pinterest.it/*",
+    "*://*.pinterest.com.au/*",
+    "*://*.pinterest.jp/*",
+    "*://*.pinterest.com.mx/*",
+    "*://*.pin.it/*",
+    "*://*.youtube.com/*",
+    "*://*.youtu.be/*",
+    "*://*.youtube-nocookie.com/*",
+    "*://*.twitch.tv/*",
+    "*://*.discord.com/*",
+    "*://*.discord.gg/*",
+    "*://*.discordapp.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Weekday Social Blocker",
+    "default_popup": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "styles.css"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

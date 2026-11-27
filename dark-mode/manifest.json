@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Everyday Dark Mode",
+  "version": "1.0.0",
+  "description": "Automatically darkens light web pages while preserving photos, videos and pages that are already dark.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Everyday Dark Mode - click to toggle"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["dark-mode.css"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}

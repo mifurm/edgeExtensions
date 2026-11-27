@@ -1,52 +1,53 @@
-# Weekday Social Blocker for Microsoft Edge
+# Browser Extensions
 
-Blocks Facebook, Instagram, Threads, X/Twitter, TikTok, Reddit, Snapchat,
-LinkedIn, Pinterest, YouTube, Twitch and Discord **Monday-Friday, 9:00 am
-through 5:59 pm**, using your computer's local time. No account, build step,
-dependencies or external service is needed.
+A collection of independent Microsoft Edge extensions. Each extension lives in
+its own folder under [extensions/](./extensions/) and can be installed separately
+or alongside the others. No build step or dependency installation is required.
 
-For an independent, always-on dark-mode extension, see
-[Everyday Dark Mode](./dark-mode/README.md). Load its folder separately in Edge.
+## Extensions
+
+| Extension | Description | Folder to load in Edge |
+| --- | --- | --- |
+| [Weekday Social Blocker](./extensions/weekday-social-blocker/README.md) | Blocks social platforms Monday-Friday, 9 am-6 pm, in local time. | `extensions/weekday-social-blocker` |
+| [Everyday Dark Mode](./extensions/dark-mode/README.md) | Darkens light pages with a persistent toolbar toggle. | `extensions/dark-mode` |
 
 ## Install
 
-1. Open `edge://extensions` in Microsoft Edge.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this folder (the folder containing
-   [manifest.json](./manifest.json)).
-4. Keep this folder in place. Optionally pin the extension to see its `ON` badge.
-5. In the extension's details, ensure site access is allowed on all requested
-   sites. InPrivate browsing is covered only if you enable **Allow in InPrivate**.
-   Install the extension separately in any other Edge profiles you use.
+1. Open `edge://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the individual extension's folder from
+   the table above, not the repository root or the `extensions` folder.
+3. Repeat for any other extensions you want to install.
 
-New top-level visits to configured domains and their subdomains show a focus
-page during blocked hours. Already-open social tabs are also redirected when
-blocking starts, on browser startup, and during periodic checks. Their original
-pages are not automatically restored; visit the sites again after blocked hours.
-Other sites and embedded social content on other sites are not blocked.
+If upgrading from the previous layout, remove the old installations and load
+the new folders. Removing an extension clears its saved settings; reapply any
+settings and site-access permissions after installation.
 
-Browser alarms target the schedule boundaries, with a once-per-minute check
-for sleep, clock and time-zone changes. Browsers can delay alarms, so transitions
-are not guaranteed to occur at the exact second. Rules remain installed while
-the background worker sleeps and are reconciled on startup.
+See each extension's README for behavior, permissions, customization and
+browser checks. Keep the loaded folders in place.
 
-This is a voluntary focus aid: disabling the extension, changing your clock,
-using another browser/profile or visiting an unlisted alternative domain can
-bypass it. It is not a tamper-proof parental-control tool.
+## Tests
 
-## Customize and test
+With Node.js 20.11 or newer and npm, run all extension tests from this folder:
 
-The domain list and schedule are in [policy.js](./policy.js). If adding domains,
-also add matching host permissions in [manifest.json](./manifest.json).
-Common Pinterest regional domains are included, but the list is not exhaustive.
-After editing, click **Reload** on the extension at `edge://extensions`.
+```sh
+npm test
+```
 
-With Node.js 20.11 or newer, run `npm test`. Tests cover local-time boundaries,
-weekends, domain matching, permissions, rule transitions and already-open tabs.
-For time-zone regression checks, run `TZ=America/New_York npm test` or
-`TZ=Europe/Warsaw npm test`.
+Run one extension's tests from the root using its workspace name:
 
-For a browser smoke test, open a listed platform and an unrelated site during
-blocked hours. Only the social tab should show the focus page. Click the
-extension icon to check the actual installed blocking-rule status. Outside
-blocked hours, social platforms should open normally.
+```sh
+npm test --workspace=weekday-social-blocker
+npm test --workspace=everyday-dark-mode
+```
+
+You can also run `npm test` inside an individual extension's folder.
+
+## Adding an extension
+
+1. Create `extensions/<extension-name>/` containing its own `manifest.json`,
+   runtime files and README. Keep runtime assets inside that folder so it can
+   be loaded independently.
+2. Add a private `package.json` with a unique package name and a `test` script,
+   along with focused tests. Root npm workspace commands automatically include
+   folders matching `extensions/*`.
+3. Add the extension to the table above with installation instructions.

@@ -1,9 +1,12 @@
 {
-  "name": "weekday-social-blocker",
+  "name": "browser-extensions",
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "workspaces": [
+    "extensions/*"
+  ],
   "scripts": {
-    "test": "node --test"
+    "test": "npm run test --workspaces"
   }
 }
